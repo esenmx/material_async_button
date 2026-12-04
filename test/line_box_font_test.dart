@@ -43,7 +43,7 @@ void main() {
     ).readAsBytesSync();
     await tester.runAsync(() async {
       final loader = FontLoader('LateFont')
-        ..addFont(.value(.sublistView(bytes)));
+        ..addFont(.syncValue(.sublistView(bytes)));
       await loader.load();
     });
     await tester.pumpWidget(const SizedBox());
