@@ -17,7 +17,7 @@ double-tap protection, `mounted` safety, and zero boilerplate state.
 flutter pub add material_async_button material_ui
 ```
 
-```dart
+```dart @example /test/doc/readme_quick_start.dart#quick-start
 import 'package:material_async_button/material_async_button.dart';
 import 'package:material_ui/material_ui.dart';
 

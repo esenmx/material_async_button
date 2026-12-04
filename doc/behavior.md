@@ -39,7 +39,7 @@ uncaught async error, and a `controller.trigger()` caller gets a rejected
 (for example with Riverpod's `AsyncValue.guard`), so `onPressed` never throws.
 Or handle it inline and surface it your way:
 
-```dart
+```dart @example /test/doc/behavior.dart#submit-button
 Widget submitButton(BuildContext context, AsyncCallback submit) {
   return ElevatedAsyncButton(
     onPressed: () async {

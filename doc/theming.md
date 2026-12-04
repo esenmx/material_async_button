@@ -13,7 +13,7 @@ resizes to fit the loading widget.
   already keyed by loading state, so `AnimatedSwitcher` inside `AnimatedSize` is
   all it takes:
 
-```dart
+```dart @example /test/doc/theming.dart#transition
 Widget saveButton(AsyncCallback save) => ElevatedAsyncButton(
   onPressed: save,
   transitionBuilder: (context, child, isLoading) => AnimatedSize(
@@ -47,16 +47,16 @@ only async behavior, never visual button styling.
 Resolution order for any field is **per-widget value → theme value → built-in
 fallback**.
 
-```dart
+```dart @example /test/doc/theming.dart#theme
 Widget thickSpinner(BuildContext _) => const AsyncButtonSpinner(strokeWidth: 3);
 
 final theme = ThemeData(
-  extensions: [
+  extensions: const [
     AsyncButtonTheme(
       loadingBuilder: thickSpinner,
       // transitionBuilder: animate every button's swap (see above).
       maintainSize: true, // keep the idle footprint while loading
-      minLoadingDuration: const Duration(milliseconds: 300), // anti-flicker
+      minLoadingDuration: Duration(milliseconds: 300), // anti-flicker
       disableWhileLoading: true, // draw busy buttons in their disabled style
     ),
   ],

@@ -9,7 +9,7 @@ The snippets below write `Future<void> Function()` as `AsyncCallback`, from
 methods. Use it for **form keyboard "Done"**, parent-owned state, cross-widget
 reactions, and tests. Dispose it like any `ChangeNotifier`.
 
-```dart
+```dart @example /test/doc/controller.dart#trigger
 final controller = AsyncButtonController();
 
 Widget form(AsyncCallback submit) => Column(
@@ -60,7 +60,7 @@ on that controller until it settles, or until you `reset()` or `dispose()` it.
 fit. The builder receives the current child, the gated callback, and whether the
 button is loading:
 
-```dart
+```dart @example /test/doc/controller.dart#custom-builder
 Widget goButton(AsyncCallback doWork) => AsyncButton(
   onPressed: doWork,
   child: const Text('Go'),

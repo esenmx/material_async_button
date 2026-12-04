@@ -17,7 +17,7 @@ Drop-in async wrappers for `package:material_ui/material_ui.dart` buttons — sh
 |`IconButton`|`IconAsyncButton`|`.filled` `.filledTonal` `.outlined`|
 |`FloatingActionButton`|`FloatingActionAsyncButton`|`.small` `.large` `.extended`|
 
-```dart
+```dart @example /test/doc/skill.dart#save-button
 Widget saveButton(AsyncCallback save) =>
     ElevatedAsyncButton(onPressed: save, child: const Text('Save'));
 ```
@@ -26,15 +26,15 @@ Widget saveButton(AsyncCallback save) =>
 
 ## Theme (once)
 
-```dart
+```dart @example /test/doc/skill.dart#theme
 Widget thickSpinner(BuildContext _) => const AsyncButtonSpinner(
   strokeWidth: 3,
   semanticsLabel: 'Please wait', // default 'Loading'
 );
-final theme = AsyncButtonTheme(
+const theme = AsyncButtonTheme(
   loadingBuilder: thickSpinner, // top-level/static tear-off, never inline
   maintainSize: true, // keep idle size, no width jump
-  minLoadingDuration: const Duration(milliseconds: 300), // anti-flicker floor
+  minLoadingDuration: Duration(milliseconds: 300), // anti-flicker floor
   disableWhileLoading: true, // opt-in: disabled look while busy
 );
 ```
@@ -43,7 +43,7 @@ final theme = AsyncButtonTheme(
 
 ## Controller (external trigger)
 
-```dart
+```dart @example /test/doc/skill.dart#controller
 final controller = AsyncButtonController(); // dispose like ChangeNotifier
 Widget submitButton(AsyncCallback submit) => ElevatedAsyncButton(
   controller: controller,
@@ -60,7 +60,7 @@ controller.trigger();
 
 Escape hatch when no wrapper fits:
 
-```dart
+```dart @example /test/doc/skill.dart#custom-builder
 Widget goButton(AsyncCallback doWork) => AsyncButton(
   onPressed: doWork,
   builder: (context, child, callback, isLoading) =>
