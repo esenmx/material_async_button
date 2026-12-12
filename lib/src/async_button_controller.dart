@@ -18,10 +18,11 @@ part of '../material_async_button.dart';
 ///   - read [value] / [canTrigger] to gate surrounding UI.
 ///
 /// Dispose like any [ChangeNotifier].
-class AsyncButtonController extends ChangeNotifier
+class AsyncButtonController()
+    extends ChangeNotifier
     implements ValueListenable<bool> {
   /// Creates a controller in the idle (not-loading) state.
-  new();
+  this;
 
   bool _isLoading = false;
 
@@ -205,7 +206,7 @@ class AsyncButtonController extends ChangeNotifier
 
 // An in-flight onPressed and its minLoadingDuration floor, owned by the
 // controller that started it.
-final class _Run {
+final class _Run._(final Timer? _floorTimer, final Completer<void>? _floor) {
   // The floor timer starts before onPressed runs: the floor counts from the
   // tap.
   factory(Duration floor) {
@@ -221,11 +222,7 @@ final class _Run {
     return ._(timer, completer);
   }
 
-  new _(this._floorTimer, this._floor);
-
   final Completer<void> _done = Completer<void>();
-  final Timer? _floorTimer;
-  final Completer<void>? _floor;
 
   Future<void> get future => _done.future;
 

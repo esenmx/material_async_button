@@ -570,12 +570,10 @@ void main() {
   });
 }
 
-final class _DisposesOnUnmount extends StatefulWidget {
-  const new(this.controller, {required this.child});
-
-  final AsyncButtonController controller;
-  final Widget child;
-
+final class const _DisposesOnUnmount(
+  final AsyncButtonController controller, {
+  required final Widget child,
+}) extends StatefulWidget {
   @override
   State<_DisposesOnUnmount> createState() => _DisposesOnUnmountState();
 }
