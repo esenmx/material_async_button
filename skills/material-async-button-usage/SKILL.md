@@ -6,7 +6,7 @@ license: MIT
 
 # material-async-button-usage
 
-Drop-in async wrappers for `package:material_ui/material_ui.dart` buttons — show spinner while `onPressed` future runs. All Material params forward (except `.icon` requires `icon`, FAB default `heroTag` is package sentinel; a disabled FAB paints Material's disabled colours over `foregroundColor`/`backgroundColor`).
+Drop-in async wrappers for `package:material_ui/material_ui.dart` buttons — show spinner while `onPressed` future runs. All Material params forward, `isSelected` included and kept while loading (except `.icon` requires `icon`, FAB default `heroTag` is package sentinel; a disabled FAB paints Material's disabled colours over `foregroundColor`/`backgroundColor`).
 
 |Material|Async|Variants|
 |-|-|-|

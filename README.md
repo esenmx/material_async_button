@@ -30,8 +30,8 @@ Widget saveButton(Future<void> Function() save) {
 ```
 
 > **Note:** Since version 4, the buttons target
-> `package:material_ui/material_ui.dart`. Depend on `material_ui` and import
-> it (migrate with `dart fix --apply --code=migrate_design_widgets`); with
+> `package:material_ui/material_ui.dart`. Depend on `material_ui` and import it
+> (migrate with `dart fix --apply --code=migrate_design_widgets`); with
 > `package:flutter/material.dart`, the buttons ignore your `ThemeData`.
 
 ## Drop-in buttons
@@ -46,7 +46,7 @@ Widget saveButton(Future<void> Function() save) {
 | `FloatingActionButton` | `FloatingActionAsyncButton` | `.small`, `.large`, `.extended` |
 
 Every Material parameter (`style`, `focusNode`, `autofocus`, `clipBehavior`,
-`statesController`, etc.) is forwarded verbatim.
+`statesController`, `isSelected`, etc.) is forwarded verbatim.
 
 ## Common options
 
@@ -61,9 +61,9 @@ Every Material parameter (`style`, `focusNode`, `autofocus`, `clipBehavior`,
 
 ## Guides
 
-- [Theming and animations](doc/theming.md) — `AsyncButtonTheme`,
-  `maintainSize`, `minLoadingDuration`, `disableWhileLoading`,
-  `transitionBuilder`, and `AsyncButtonSpinner`.
+- [Theming and animations](doc/theming.md) — `AsyncButtonTheme`, `maintainSize`,
+  `minLoadingDuration`, `disableWhileLoading`, `transitionBuilder`, and
+  `AsyncButtonSpinner`.
 - [Controller and custom buttons](doc/controller.md) — `AsyncButtonController`
   (`trigger`, `reset`, `canTrigger`) and the low-level `AsyncButton` escape
   hatch.

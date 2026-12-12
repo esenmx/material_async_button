@@ -14,6 +14,7 @@ final class OutlinedAsyncButton extends AsyncStandardMaterialButton {
     super.autofocus,
     super.clipBehavior,
     super.statesController,
+    super.isSelected,
     super.enabled,
     super.controller,
     super.loadingBuilder,
@@ -37,6 +38,7 @@ final class OutlinedAsyncButton extends AsyncStandardMaterialButton {
     super.autofocus,
     super.clipBehavior,
     super.statesController,
+    super.isSelected,
     super.enabled,
     super.iconAlignment,
     super.controller,
@@ -64,6 +66,7 @@ final class OutlinedAsyncButton extends AsyncStandardMaterialButton {
       autofocus: autofocus,
       clipBehavior: clipBehavior,
       statesController: statesController,
+      isSelected: isSelected,
       child: child,
     );
   }
@@ -85,6 +88,7 @@ final class OutlinedAsyncButton extends AsyncStandardMaterialButton {
       autofocus: autofocus,
       clipBehavior: clipBehavior,
       statesController: statesController,
+      isSelected: isSelected,
       iconAlignment: _iconAlignment,
       icon: icon,
       label: label,

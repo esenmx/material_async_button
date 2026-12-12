@@ -2,9 +2,16 @@
 
 ## Unreleased
 
+### Added
+
+- `isSelected` on `ElevatedAsyncButton`, `FilledAsyncButton` and
+  `OutlinedAsyncButton`, all their constructors, forwarded to the Material
+  button while idle and loading.
+
 ### Changed
 
 - Requires Dart 3.14 (was 3.13) and Flutter 3.50 (was 3.47).
+- Requires material_ui 1.13 (was 1.6).
 
 ## 5.0.1 - 2026-11-27
 

@@ -22,16 +22,16 @@ opt into `disableWhileLoading: true` (per button or on `AsyncButtonTheme`).
 
 As in Flutter, a label button with `onPressed: null` and an `onLongPress` stays
 enabled for long-press when idle; `IconAsyncButton`, like `IconButton`, ignores
-`onLongPress` without `onPressed`. Explicit `enabled: false` or `onPressed:
-null` also no-ops an external `controller.trigger()`.
+`onLongPress` without `onPressed`. Explicit `enabled: false` or
+`onPressed: null` also no-ops an external `controller.trigger()`.
 
 ## Errors and success: loading only
 
 The button does one job: show a spinner while `onPressed` is in flight. It has
 no success or error state, by design.
 
-**Errors** belong to your state management; an in-button error view is a Material
-anti-pattern. When `onPressed` throws, the button returns to idle and
+**Errors** belong to your state management; an in-button error view is a
+Material anti-pattern. When `onPressed` throws, the button returns to idle and
 **re-throws**: a tap's error reaches the surrounding zone (your
 `runZonedGuarded`, else `PlatformDispatcher.instance.onError`) like any other
 uncaught async error, and a `controller.trigger()` caller gets a rejected
@@ -77,3 +77,6 @@ verbatim, with these exceptions:
   `iconAlignment: .end`.
 - The FAB's default `heroTag` is a package sentinel rather than Flutter's, so no
   hero flight runs between a plain and an async FAB.
+
+A forwarded `isSelected` keeps its value while loading, so a toggle button
+stays selected while its spinner runs.

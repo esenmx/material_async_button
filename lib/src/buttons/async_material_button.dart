@@ -127,6 +127,10 @@ sealed class const AsyncStandardMaterialButton({
 
   /// Forwarded to the underlying Material button.
   final WidgetStatesController? statesController,
+
+  /// Forwarded to the underlying Material button. Always null on
+  /// [TextAsyncButton]: [TextButton] has no `isSelected`.
+  final bool? isSelected,
   final Widget? _icon,
   final IconAlignment? _iconAlignment,
   super.key,
