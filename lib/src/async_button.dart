@@ -9,19 +9,14 @@ part of '../material_async_button.dart';
 /// keeps its enabled look (the spinner is the state indicator). Taps while the
 /// controller is loading are silently swallowed, so one controller never
 /// double-submits.
-// Formatter generations disagree on splitting a generalized typedef header
-// (`=` break vs `= Widget Function(`); pin one form so local dart format,
-// CI, and pana's package-config-free dart_style all leave it untouched.
-// dart format off
-typedef AsyncButtonWidgetBuilder =
-    Widget Function(
-      BuildContext context,
-      Widget child,
-      AsyncCallback? callback,
-      // Builder callbacks are positional by Flutter convention (cf.
-      // ValueWidgetBuilder<bool>); a named bool here would be un-idiomatic.
-      bool isLoading,
-    );
+typedef AsyncButtonWidgetBuilder = Widget Function(
+  BuildContext context,
+  Widget child,
+  AsyncCallback? callback,
+  // Builder callbacks are positional by Flutter convention (cf.
+  // ValueWidgetBuilder<bool>); a named bool here would be un-idiomatic.
+  bool isLoading,
+);
 
 /// Signature for [AsyncButton.transitionBuilder].
 ///
@@ -29,15 +24,13 @@ typedef AsyncButtonWidgetBuilder =
 /// animate the idle ⇄ loading swap — e.g. an [AnimatedSwitcher] inside an
 /// [AnimatedSize]. The button does no animation of its own; return [child]
 /// unchanged for an instant swap. See the README for a worked example.
-typedef AsyncButtonTransitionBuilder =
-    Widget Function(
-      BuildContext context,
-      Widget child,
-      // Builder callbacks are positional by Flutter convention (cf.
-      // ValueWidgetBuilder<bool>); a named bool here would be un-idiomatic.
-      bool isLoading,
-    );
-// dart format on
+typedef AsyncButtonTransitionBuilder = Widget Function(
+  BuildContext context,
+  Widget child,
+  // Builder callbacks are positional by Flutter convention (cf.
+  // ValueWidgetBuilder<bool>); a named bool here would be un-idiomatic.
+  bool isLoading,
+);
 
 /// Low-level async-loading shell for arbitrary buttons.
 ///
